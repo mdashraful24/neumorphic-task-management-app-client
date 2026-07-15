@@ -1,4 +1,4 @@
-# Task Manager Application
+# ProTasker - A Task Management Application
 
 <div align="center">
   <img height="500" src="https://drive.google.com/uc?export=view&id=1Ua34zsFmECERrHtWdBoG7xQ4AHGlW7gh" />
@@ -232,7 +232,6 @@ Base URL: `https://task-management-server-opal-xi.vercel.app`
 | 🚀 **Live App (Primary)** | [neumorphictaskmanager.web.app](https://neumorphictaskmanager.web.app/) |
 | 🔗 **Live App (Mirror)** | [neumorphictaskmanager.firebaseapp.com](https://neumorphictaskmanager.firebaseapp.com/) |
 | ⚙️ **Backend API** | [task-management-server on Vercel](https://task-management-server-opal-xi.vercel.app/) |
-| 📦 **Client Repository** | [GitHub — neumorphic-task-management-app-client](https://github.com/mdashraful24/neumorphic-task-management-app-client) |
 
 ---
 
