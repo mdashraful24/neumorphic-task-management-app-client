@@ -4,7 +4,7 @@
   <img height="500" src="https://drive.google.com/uc?export=view&id=1Ua34zsFmECERrHtWdBoG7xQ4AHGlW7gh" />
 </div>
 
-A premium, interactive, and visually stunning task management board designed with modern **Neumorphic (soft UI)** aesthetics. Users can easily organize their daily tasks with smooth drag-and-drop controls, real-time database sync, automatic activity logs, and a sleek user interface that dynamically switches themes.
+A premium, interactive, and visually stunning task management application designed with modern **Neumorphic (soft UI)** aesthetics.
 
 ## 🌍 Live Demo
 
@@ -65,14 +65,35 @@ Unlike standard dashboards, it boasts soft, extruded card layouts, inset forms, 
 
 ## 📦 Project Dependencies
 
-This project relies on the following key dependencies (from `package.json`):
+This project relies on the following core dependencies (from `package.json`):
 
-* **React & Routing**: `react` (`^19.2.1`), `react-dom` (`^19.2.1`), `react-router-dom` (`^7.1.1`)
-* **State Management & Fetching**: `@tanstack/react-query` (`^5.66.9`), `axios` (`^1.7.9`), `socket.io-client` (`^4.8.1`)
-* **Drag-and-Drop Operations**: `@hello-pangea/dnd` (`^18.0.1`), `react-dnd` (`^16.0.1`)
-* **Styling & Icons**: `tailwindcss` (`^3.4.17`), `daisyui` (`^4.12.23`), `lucide-react` (`^0.475.0`), `react-icons` (`^5.4.0`), `@fortawesome/react-fontawesome` (`^0.2.2`)
-* **Animations**: `motion` (`^12.4.4`), `gsap` (`^3.12.7`), `aos` (`^2.3.4`), `locomotive-scroll` (`^4.1.4`), `react-awesome-reveal` (`^4.3.1`), `@react-spring/web` (`^9.7.5`)
-* **Forms & Popups**: `react-hook-form` (`^7.54.2`), `sweetalert2` (`^11.15.10`), `react-toastify` (`^11.0.2`), `react-datepicker` (`^8.1.0`), `react-modal` (`^3.16.3`)
+| Dependency | Version | Category / Purpose |
+| :--- | :--- | :--- |
+| **react** | `^19.2.1` | UI Library Core |
+| **react-dom** | `^19.2.1` | React DOM rendering engine |
+| **react-router-dom** | `^7.1.1` | Client-side routing engine |
+| **@tanstack/react-query** | `^5.66.9` | Server state sync and optimistic caching |
+| **axios** | `^1.7.9` | Promise-based HTTP client for APIs |
+| **socket.io-client** | `^4.8.1` | Real-time WebSocket communications |
+| **@hello-pangea/dnd** | `^18.0.1` | Beautiful drag-and-drop task card board column controls |
+| **react-dnd** | `^16.0.1` | Core drag-and-drop context utilities |
+| **tailwindcss** | `^3.4.17` | Utility-first CSS styling framework |
+| **daisyui** | `^4.12.23` | Tailwind CSS UI components framework |
+| **lucide-react** | `^0.475.0` | Sleek modern vector icons |
+| **react-icons** | `^5.4.0` | Global icon library provider |
+| **@fortawesome/react-fontawesome** | `^0.2.2` | FontAwesome icons wrapper |
+| **motion** | `^12.4.4` | Smooth transitions and layout animations |
+| **gsap** | `^3.12.7` | Timeline micro-interaction animations |
+| **aos** | `^2.3.4` | Viewport scroll-based card reveal transitions |
+| **locomotive-scroll** | `^4.1.4` | Inertial smooth scrolling controller |
+| **react-awesome-reveal** | `^4.3.1` | Keyframe-based scroll-in layout triggers |
+| **@react-spring/web** | `^9.7.5` | Physics-based interactive motion animations |
+| **react-hook-form** | `^7.54.2` | Lightweight form data state and validation |
+| **sweetalert2** | `^11.15.10` | Interactive neumorphic-styled modal popup dialogues |
+| **react-toastify** | `^11.0.2` | Non-intrusive status validation notifications toast |
+| **react-datepicker** | `^8.1.0` | Task deadline calendar selector component |
+| **react-modal** | `^3.16.3` | Accessible overlay panels and popup dialog fields |
+
 
 ---
 
