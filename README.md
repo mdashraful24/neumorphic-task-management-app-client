@@ -1,25 +1,41 @@
-# Neumorphic Task Manager Application
+# Task Manager Application
 
 <div align="center">
-  <img height="500" src="https://drive.google.com/uc?export=view&id=1BylRZzneKWSa1UiO_HUQ3DKvu1hTH9tK" />
+  <img height="500" src="https://drive.google.com/uc?export=view&id=1Ua34zsFmECERrHtWdBoG7xQ4AHGlW7gh" />
 </div>
 
-The **Neumorphic Task Manager Application** is an all-in-one solution for managing daily tasks effectively. It allows users to add, edit, delete, and organize tasks using a smooth drag-and-drop feature. Tasks are categorized into three clear sections: **To-Do**, **In Progress**, and **Done**, making it easy to monitor progress and stay productive through a user-friendly interface inspired by neumorphic design.
+A premium, interactive, and visually stunning task management board designed with modern **Neumorphic (soft UI)** aesthetics. Users can easily organize their daily tasks with smooth drag-and-drop controls, real-time database sync, automatic activity logs, and a sleek user interface that dynamically switches themes.
 
-🚀 **Live Demo:** [ProTasker](https://neumorphictaskmanager.web.app/)
+## 🌍 Live Demo
+
+You can view the live version of the **Task Management Application** at the following links:
+
+* 🚀 **Live Deployment:** [ProTasker Live App](https://neumorphictaskmanager.web.app/)  
+* 🔗 **Alternative Live Mirror:** [ProTasker Firebase App](https://neumorphictaskmanager.firebaseapp.com/)
 
 ---
 
 ## 📖 Table of Contents
 
+- [Overview](#-overview)
 - [Features](#features)
 - [Technology Stack](#technology-stack)
+- [Project Dependencies](#project-dependencies)
+- [Project Structure](#project-structure)
 - [Installation](#installation)
-- [Configuration (.env)](#configuration-env)
+- [Configuration](#configuration)
 - [Usage](#usage)
 - [API Endpoints](#api-endpoints)
 - [Bonus Features](#bonus-features)
 - [Acknowledgments](#acknowledgments)
+
+---
+
+## 🔍 Overview
+
+The **Task Manager Application** is an all-in-one solution for managing daily tasks effectively. It allows users to add, edit, delete, and organize tasks using a smooth drag-and-drop feature. Tasks are categorized into three clear sections: **To-Do**, **In Progress**, and **Done**, making it easy to monitor progress and stay productive through a user-friendly interface inspired by neumorphic design.
+
+Unlike standard dashboards, it boasts soft, extruded card layouts, inset forms, and smooth drop shadows that react naturally to user interactions. Drag-and-drop task movement is powered by `@hello-pangea/dnd`, while the application's data layer utilizes optimistic updates via **React Query (TanStack)** and **Axios** to sync task state instantly to a MongoDB database.
 
 ---
 
@@ -28,9 +44,9 @@ The **Neumorphic Task Manager Application** is an all-in-one solution for managi
 - **Authentication** – Secure login using **Firebase Authentication** (Google Sign-In).
 - **Task Management** – Add, edit, delete, and reorder tasks with a drag-and-drop interface.
 - **Task Categories** – Organize tasks into **To-Do**, **In Progress**, and **Done**.
-- **Real-Time Sync** – Instant database updates using **MongoDB Change Streams** or **WebSockets**.
-- **Responsive Design** – Fully responsive UI for desktop and mobile devices.
-- **Clean UI** – Minimalistic design with a maximum of four colors for a professional look.
+- **Optimistic UI Updates** – Updates the UI instantly on drag-and-drop before verifying with the server for a lag-free experience.
+- **Responsive Design** – Fully responsive UI optimized for desktop, tablet, and mobile devices.
+- **Clean UI** – Minimalistic design with a maximum of four colors for a professional, distraction-free look.
 - **Persistence** – Tasks are saved in the database and persist across sessions.
 
 ---
@@ -39,18 +55,34 @@ The **Neumorphic Task Manager Application** is an all-in-one solution for managi
 
 | Category           | Technologies Used                                                 |
 | ------------------ | ----------------------------------------------------------------- |
-| **Frontend**       | React, Vite.js, Tailwind CSS, @hello-pangea/dnd (drag-and-drop) |
-| **Backend**        | Node.js, Express.js                                               |
-| **Database**       | MongoDB (Atlas)                                          |
-| **Authentication** | Firebase Authentication                                           |                             |
-| **Hosting**        | Firebase (Frontend), Vercel (Backend), MongoDB Atlas (Database)             |
+| **Frontend**       | React 19, Vite.js, Tailwind CSS, DaisyUI                          |
+| **Drag & Drop**    | @hello-pangea/dnd (drag-and-drop)                                 |
+| **Database Sync**  | TanStack React Query v5, Axios                                    |
+| **Authentication** | Firebase Authentication                                           |
+| **Hosting**        | Firebase (Frontend), Vercel (Backend), MongoDB Atlas (Database)   |
+
+---
+
+## 📦 Project Dependencies
+
+This project relies on the following key dependencies (from `package.json`):
+
+* **React & Routing**: `react` (`^19.2.1`), `react-dom` (`^19.2.1`), `react-router-dom` (`^7.1.1`)
+* **State Management & Fetching**: `@tanstack/react-query` (`^5.66.9`), `axios` (`^1.7.9`), `socket.io-client` (`^4.8.1`)
+* **Drag-and-Drop Operations**: `@hello-pangea/dnd` (`^18.0.1`), `react-dnd` (`^16.0.1`)
+* **Styling & Icons**: `tailwindcss` (`^3.4.17`), `daisyui` (`^4.12.23`), `lucide-react` (`^0.475.0`), `react-icons` (`^5.4.0`), `@fortawesome/react-fontawesome` (`^0.2.2`)
+* **Animations**: `motion` (`^12.4.4`), `gsap` (`^3.12.7`), `aos` (`^2.3.4`), `locomotive-scroll` (`^4.1.4`), `react-awesome-reveal` (`^4.3.1`), `@react-spring/web` (`^9.7.5`)
+* **Forms & Popups**: `react-hook-form` (`^7.54.2`), `sweetalert2` (`^11.15.10`), `react-toastify` (`^11.0.2`), `react-datepicker` (`^8.1.0`), `react-modal` (`^3.16.3`)
 
 ---
 
 ## Project Structure
 
 ```bash
-├── components/
+├── public/
+│   └── screenshot.png
+├── src/
+│   ├── components/
 │   │   ├── ActivityLog/
 │   │   │   ├── ActivityLog.jsx
 │   │   │   └── FetchLogs.jsx
@@ -64,15 +96,26 @@ The **Neumorphic Task Manager Application** is an all-in-one solution for managi
 │   │   │   └── TaskCard.jsx
 │   │   └── WelcomePage/
 │   │       └── WelcomePage.jsx
+│   ├── firebase/
+│   │   └── firebase.config.js
+│   ├── pages/
+│   │   ├── Home/
+│   │   ├── Login/
+│   │   ├── Shared/
+│   │   └── SignUp/
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
 ```
+
+---
 
 ## 🛠 Installation
 
 ### Prerequisites
 
 - **Node.js** (>= 18)
-- **MongoDB Atlas**
-- **Firebase Project** (for authentication)
+- **Firebase Project** (for client authentication keys)
 
 ### Steps
 
@@ -80,62 +123,52 @@ The **Neumorphic Task Manager Application** is an all-in-one solution for managi
 
    ```sh
    git clone https://github.com/mdashraful24/neumorphic-task-management-app-client.git
-   cd task-management-app
+   cd neumorphic-task-management-app-client
    ```
 
 2. **Install dependencies**
 
    ```sh
    npm install
-   cd client
-   npm install
    ```
 
-3. **Set up environment variables** (see `.env` example below)
+3. **Set up environment variables** (see the Configuration section below)
 
 4. **Run the development server**
 
-   - Backend:
-     ```sh
-     npm run dev
-     ```
-   - Frontend:
-     ```sh
-     cd client
-     npm run dev
-     ```
+   ```sh
+   npm run dev
+   ```
+   The frontend development server will start at `http://localhost:5173`.
 
 ---
 
-## ⚙️ Configuration (.env)
+## ⚙️ Configuration
 
-Create a `.env` file in the root directory and configure the following:
+Create a `.env.local` file in the root directory and configure the following keys as they are used inside `src/firebase/firebase.config.js` and component hooks:
 
 ```env
-# Firebase Configuration
-VITE_FIREBASE_API_KEY=YOUR_FIREBASE_API_KEY
-VITE_FIREBASE_AUTH_DOMAIN=YOUR_FIREBASE_AUTH_DOMAIN
-VITE_FIREBASE_PROJECT_ID=YOUR_FIREBASE_PROJECT_ID
-VITE_FIREBASE_STORAGE_BUCKET=YOUR_FIREBASE_STORAGE_BUCKET
-VITE_FIREBASE_MESSAGING_SENDER_ID=YOUR_FIREBASE_MESSAGING_SENDER_ID
-VITE_FIREBASE_APP_ID=YOUR_FIREBASE_APP_ID
+# Server Endpoint Configuration
+VITE_API_URL=https://task-management-server-opal-xi.vercel.app
 
-# MongoDB Configuration
-MONGO_URI=YOUR_MONGODB_URI
-
-# Server Configuration
-PORT=5000
+# Firebase SDK client credentials
+VITE_apiKey=YOUR_FIREBASE_API_KEY
+VITE_authDomain=YOUR_FIREBASE_AUTH_DOMAIN
+VITE_projectId=YOUR_FIREBASE_PROJECT_ID
+VITE_storageBucket=YOUR_FIREBASE_STORAGE_BUCKET
+VITE_messagingSenderId=YOUR_FIREBASE_MESSAGING_SENDER_ID
+VITE_appId=YOUR_FIREBASE_APP_ID
 ```
 
-🚨 **Important:** Never expose your `.env` file in public repositories. Use `.gitignore` to keep it secure.
+🚨 **Important:** Never commit or expose your `.env.local` file in public repositories. Use `.gitignore` to keep it secure.
 
 ---
 
 ## 🚀 Usage
 
 1. **Sign In** – Use Google Sign-In to authenticate.
-2. **Add Tasks** – Create tasks with a title and optional description.
-3. **Drag & Drop** – Move tasks between **To-Do**, **In Progress**, and **Done**.
+2. **Add Tasks** – Create tasks with a title, optional description, and a due date.
+3. **Drag & Drop** – Move tasks between **To-Do**, **In Progress**, and **Done** columns.
 4. **Edit & Delete** – Update or remove tasks as needed.
 5. **Real-Time Updates** – Changes are saved instantly and persist across sessions.
 
@@ -143,20 +176,24 @@ PORT=5000
 
 ## 📄 API Endpoints
 
+The frontend client communicates with the server via the following endpoint structures:
+
 | Method | Endpoint        | Description                          |
 | ------ | --------------- | ------------------------------------ |
 | POST   | `/tasks`        | Add a new task                       |
-| GET    | `/tasks`        | Retrieve all tasks for the user      |
-| PUT    | `/tasks/:id`    | Update a task (title, description, category) |
+| GET    | `/tasks/:email` | Retrieve all tasks for the logged-in user |
+| PATCH  | `/tasks/:id`    | Update a task (title, description, category, order, or due date) |
 | DELETE | `/tasks/:id`    | Delete a task                        |
+| POST   | `/activity-logs` | Save a new activity log entry        |
+| GET    | `/activity-logs/:email` | Retrieve activity history for a user |
 
 ---
 
-## 🎁 Others Features
+## 🎁 Bonus Features
 
-- **Dark Mode** – Toggle between light and dark themes.
+- **Dark Mode** – Toggle between light and dark themes with full neumorphic shadow styles.
 - **Task Due Dates** – Add due dates with color indicators (e.g., overdue tasks turn red).
-- **Activity Log** – Track changes like "Task moved to Done".
+- **Activity Log** – Track actions like "Task moved to Done" and fetch them dynamically from the database.
 
 ---
 
@@ -165,15 +202,9 @@ PORT=5000
 - **Firebase** for providing secure authentication.
 - **MongoDB** for real-time database synchronization.
 - **React** and **Vite.js** for a fast and modern frontend.
-- **Tailwind CSS** for a clean and responsive design.
+- **Tailwind CSS** & **DaisyUI** for clean, responsive layout design.
 - **hello-pangea/dnd** for the drag-and-drop functionality.
 
 ---
-
-## 🌍 Live Demo
-
-You can view the live version of the **Task Management Application** at the following link:
-
-- **Another Live Site:** [ProTasker](https://neumorphictaskmanager.firebaseapp.com/)
 
 🚀 **Organize your tasks efficiently with this modern task management tool!** 📋✨
