@@ -7,14 +7,12 @@ import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
 import { toast } from "react-toastify";
 import SocialLogin from "../../components/SocialLogin/SocialLogin";
-import { useThemeContext } from "../../providers/ThemeProvider";
 
 const Login = () => {
     window.scrollTo(0, 0);
     const { signIn, setUser } = useAuth();
     const [showPassWord, setShowPassword] = useState(false);
     const [error, setError] = useState({});
-    const { theme } = useThemeContext();
     const navigate = useNavigate();
     const location = useLocation();
     const from = location.state?.from?.pathname || "/";
@@ -47,26 +45,24 @@ const Login = () => {
     };
 
     return (
-        <div className={`min-h-screen flex items-center justify-center px-4 pb-16 text-black ${theme === "dark"
-            ? "bg-gray-900"
-            : "bg-gray-100"
-                }`}>
+        <div className="neu-page min-h-screen flex items-center justify-center px-4 pb-16">
             {/* Helmet */}
             <Helmet>
                 <title>Sign In | Your App Name</title>
             </Helmet>
 
-            <div className={`bg-gray-100 p-8 rounded-3xl w-full max-w-md ${theme === "dark" 
-                ? "shadow-neumorph-2" 
-                : "shadow-neumorph"}`}>
+            <div className="neu-card p-8 rounded-3xl w-full max-w-md shadow-neumorph transition-all duration-300">
                 {/* Tabs */}
-                <div className="flex justify-between gap-1 mb-6">
-                    <button className="flex-1 py-2 mx-1 text-center rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 shadow-soft-neumorph font-semibold">
+                <div className="flex justify-between gap-4 mb-8">
+                    <button
+                        type="button"
+                        className="flex-1 py-2 mx-1 text-center rounded-xl neu-tab-active shadow-soft-neumorph font-semibold transition-all duration-200"
+                    >
                         Login
                     </button>
                     <Link
                         to="/signUp"
-                        className="flex-1 py-2 mx-1 text-center rounded-xl bg-gray-100 shadow-inset-neumorph font-semibold"
+                        className="flex-1 py-2 mx-1 text-center rounded-xl neu-tab-inactive shadow-inset-neumorph font-semibold transition-all duration-200"
                     >
                         Register
                     </Link>
@@ -80,7 +76,7 @@ const Login = () => {
                             type="email"
                             placeholder="you@example.com"
                             {...register("email", { required: "Email is required" })}
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph"
                         />
                         {errors.email && (
                             <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>
@@ -94,12 +90,13 @@ const Login = () => {
                             type={showPassWord ? "text" : "password"}
                             placeholder="Enter your password"
                             {...register("password", { required: "Password is required" })}
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none pr-10"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph pr-10"
                         />
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassWord)}
-                            className="absolute right-3 top-10 text-gray-500"
+                            className="absolute right-3 top-10 neu-icon-btn transition-colors"
+                            aria-label={showPassWord ? "Hide password" : "Show password"}
                         >
                             {showPassWord ? <FaEyeSlash /> : <FaEye />}
                         </button>
@@ -109,21 +106,16 @@ const Login = () => {
                         {error.login && (
                             <p className="text-xs text-red-500 mt-1">{error.login}</p>
                         )}
-                        <div className="text-right mt-1">
-                            <a href="#" className="text-xs">
-                                Forgot password?
-                            </a>
-                        </div>
                     </div>
 
                     {/* Submit Button */}
                     <button
                         type="submit"
-                        className="w-full py-3 px-4 rounded-xl bg-gray-100 shadow-neumorph hover:shadow-soft-neumorph active:shadow-inset-neumorph transition-all duration-200 font-semibold mb-4"
+                        className="w-full py-3 px-4 rounded-xl neu-btn shadow-neumorph hover:shadow-soft-neumorph active:shadow-inset-neumorph transition-all duration-200 font-semibold my-4"
                     >
                         Sign In
                     </button>
-                    <div className="text-center text-xs my-4">Or sign in with</div>
+                    <div className="text-center text-xs my-4 neu-muted">Or sign in with</div>
                 </form>
                 {/* Social Sign-In */}
                 <SocialLogin />

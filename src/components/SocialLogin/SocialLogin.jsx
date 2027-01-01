@@ -38,7 +38,8 @@ const SocialLogin = () => {
         <div className="flex justify-center items-center">
             <button
                 onClick={handleGoogleSignIn}
-                className="w-10 h-10 rounded-full text-2xl flex justify-center items-center bg-[#e0e5ec] shadow-[5px_5px_10px_#bec3c9,-5px_-5px_10px_#ffffff]"
+                className="w-10 h-10 rounded-full text-2xl flex justify-center items-center neu-social-btn"
+                aria-label="Sign in with Google"
             >
                 <FcGoogle />
             </button>

@@ -6,7 +6,6 @@ import { toast } from 'react-toastify';
 import useAxiosPublic from '../../hooks/useAxiosPublic';
 import { useState } from 'react';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import { useThemeContext } from "../../providers/ThemeProvider";
 
 const SignUp = () => {
     window.scrollTo(0, 0);
@@ -14,7 +13,6 @@ const SignUp = () => {
     const { setUser, createUser, updateUserProfile } = useAuth();
     const [showPassWord, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-    const { theme } = useThemeContext();
     const navigate = useNavigate();
     const { register, handleSubmit, reset, formState: { errors }, watch } = useForm();
 
@@ -55,24 +53,22 @@ const SignUp = () => {
     };
 
     return (
-        <div className={`flex items-center justify-center px-4 pt-8 pb-16 text-black ${theme === "dark"
-            ? "bg-gray-900"
-            : "bg-gray-100"
-            }`}>
+        <div className="neu-page min-h-screen flex items-center justify-center px-4 pt-8 pb-16">
             {/* Helmet */}
             <Helmet>
                 <title>Sign Up | Bistro Boss Restaurant</title>
             </Helmet>
 
-            <div className={`bg-gray-100 p-8 rounded-3xl w-full max-w-md ${theme === "dark"
-                ? "shadow-neumorph-2"
-                : "shadow-neumorph"}`}>
+            <div className="neu-card p-8 rounded-3xl w-full max-w-md shadow-neumorph transition-all duration-300">
                 {/* Tabs */}
-                <div className="flex justify-between gap-1 mb-6">
-                    <Link to="/login" className="flex-1 py-2 mx-1 text-center rounded-xl bg-gray-100 shadow-inset-neumorph font-semibold">
+                <div className="flex justify-between gap-4 mb-8">
+                    <Link to="/login" className="flex-1 py-2 mx-1 text-center rounded-xl neu-tab-inactive shadow-inset-neumorph font-semibold transition-all duration-200">
                         Login
                     </Link>
-                    <button className="flex-1 py-2 mx-1 text-center rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 shadow-soft-neumorph font-semibold">
+                    <button
+                        type="button"
+                        className="flex-1 py-2 mx-1 text-center rounded-xl neu-tab-active shadow-soft-neumorph font-semibold transition-all duration-200"
+                    >
                         Register
                     </button>
                 </div>
@@ -85,7 +81,7 @@ const SignUp = () => {
                             type="text"
                             {...register("name", { required: true })}
                             placeholder="Gittu Khan"
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph"
                         />
                         {errors.name && <span className="text-xs text-red-500">Name is required</span>}
                     </div>
@@ -97,7 +93,7 @@ const SignUp = () => {
                             type="email"
                             {...register("email", { required: true })}
                             placeholder="you@example.com"
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph"
                         />
                         {errors.email && <span className="text-xs text-red-500">Email is required</span>}
                     </div>
@@ -121,7 +117,7 @@ const SignUp = () => {
                                 },
                             })}
                             placeholder="1234567890"
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph"
                         />
                         {errors.phone && <span className="text-xs text-red-500">{errors.phone.message}</span>}
                     </div>
@@ -133,7 +129,7 @@ const SignUp = () => {
                             type="url"
                             {...register("photo", { required: true })}
                             placeholder="https://example.com/photo.jpg"
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph"
                         />
                         {errors.photo && <span className="text-xs text-red-500">Photo URL is required</span>}
                     </div>
@@ -155,12 +151,12 @@ const SignUp = () => {
                                 }
                             })}
                             placeholder="Strong password"
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none pr-10"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph pr-10"
                         />
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassWord)}
-                            className="absolute right-3 top-10 text-gray-500"
+                            className="absolute right-3 top-10 neu-icon-btn transition-colors"
                         >
                             {showPassWord ? <FaEyeSlash /> : <FaEye />}
                         </button>
@@ -178,12 +174,12 @@ const SignUp = () => {
                                     value === watch('password') || "Passwords do not match"
                             })}
                             placeholder="Confirm password"
-                            className="w-full p-3 rounded-xl bg-gray-100 shadow-inset-neumorph focus:outline-none pr-10"
+                            className="w-full p-3 rounded-xl neu-input shadow-inset-neumorph pr-10"
                         />
                         <button
                             type="button"
                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                            className="absolute right-3 top-10 text-gray-500"
+                            className="absolute right-3 top-10 neu-icon-btn transition-colors"
                         >
                             {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
                         </button>
@@ -193,7 +189,7 @@ const SignUp = () => {
                     {/* Submit Button */}
                     <button
                         type="submit"
-                        className="w-full py-3 px-4 rounded-xl bg-gray-100 shadow-neumorph hover:shadow-soft-neumorph active:shadow-inset-neumorph transition-all duration-200 font-semibold"
+                        className="w-full py-3 px-4 rounded-xl neu-btn shadow-neumorph hover:shadow-soft-neumorph active:shadow-inset-neumorph transition-all duration-200 font-semibold mt-3"
                     >
                         Register
                     </button>
