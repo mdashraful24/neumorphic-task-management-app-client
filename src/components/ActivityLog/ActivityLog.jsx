@@ -1,48 +1,47 @@
-import { useEffect, useState } from "react";
-import FetchLogs from "./FetchLogs";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { History } from "lucide-react";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
 
 const ActivityLog = ({ logs, email }) => {
-    const [showLogs, setShowLogs] = useState(false);
+    const axiosPublic = useAxiosPublic();
+    const queryClient = useQueryClient();
+    const lastPostedLogRef = useRef(null);
 
     useEffect(() => {
         if (logs.length > 0 && email) {
             const lastLog = logs[logs.length - 1];
 
-            fetch(`${import.meta.env.VITE_API_URL}/activity-logs`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
+            if (lastPostedLogRef.current === lastLog) {
+                return;
+            }
+            lastPostedLogRef.current = lastLog;
+
+            axiosPublic
+                .post("/activity-logs", {
                     message: lastLog.message,
                     timestamp: lastLog.timestamp,
                     email,
-                }),
-            })
-                .then((response) => response.json())
-                .then((data) => {
-                    // console.log("Log saved:", data);
+                })
+                .then(() => {
+                    queryClient.invalidateQueries({ queryKey: ["activityLogs", email] });
                 })
                 .catch((error) => {
                     console.error("Error saving log:", error);
                 });
         }
-    }, [logs, email]);
+    }, [logs, email, axiosPublic, queryClient]);
 
     return (
-        <div className="mt-10">
-            <button
-                onClick={() => setShowLogs(!showLogs)}
-                className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition"
+        <div className="mt-12 flex justify-center">
+            <Link
+                to="/activity-logs"
+                className="btn btn-outline border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 gap-2 px-6"
             >
-                {showLogs ? "Hide Activity Logs" : "Show Activity Logs"}
-            </button>
-
-            {showLogs && (
-                <div className="mt-6">
-                    <FetchLogs email={email} />
-                </div>
-            )}
+                <History size={18} />
+                Show Activity Logs
+            </Link>
         </div>
     );
 };

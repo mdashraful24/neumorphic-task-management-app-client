@@ -379,7 +379,7 @@ const TaskBoard = () => {
             )}
 
             {/* Activity Log Section */}
-            <ActivityLog logs={activityLog} email={user.email} />
+            {/* <ActivityLog logs={activityLog} email={user.email} /> */}
         </div>
     );
 };

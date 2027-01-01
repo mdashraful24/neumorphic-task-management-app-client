@@ -6,6 +6,8 @@ import Home from "../pages/Home/Home";
 import Login from "../pages/Login/Login";
 import SignUp from "../pages/SignUp/SignUp";
 import ErrorPage from "../pages/Shared/ErrorPage/ErrorPage";
+import ActivityLogs from "../pages/ActivityLogs/ActivityLogs";
+import PrivateRoute from "./PrivateRoute";
 
 
 export const router = createBrowserRouter([
@@ -16,6 +18,14 @@ export const router = createBrowserRouter([
             {
                 path: "/",
                 element: <Home></Home>
+            },
+            {
+                path: "activity-logs",
+                element: (
+                    <PrivateRoute>
+                        <ActivityLogs></ActivityLogs>
+                    </PrivateRoute>
+                )
             },
             {
                 path: "login",

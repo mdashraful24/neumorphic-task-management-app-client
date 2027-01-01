@@ -4,6 +4,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import useAuth from "../../../hooks/useAuth";
 import DarkMode from '../DarkMode/DarkMode';
+import { History } from "lucide-react";
 
 const Navbar = () => {
     const { user, logOut } = useAuth();
@@ -107,32 +108,60 @@ const Navbar = () => {
                 </div>
                 <div className="navbar-end">
                     {user ? (
-                        <div className="relative dropdown-container" ref={profileDropdownRef}>
-                            <img
-                                className="rounded-full w-11 h-11 object-cover cursor-pointer hover:bg-gray-300 p-1 transition-all"
-                                src={user?.photoURL || alt}
-                                alt="User profile"
-                                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                            />
-                            {profileDropdownOpen && (
-                                <div className="absolute -right-2 mt-2 w-36 shadow-lg z-10 bg-base-200 rounded-lg">
-                                    <div className="py-2 px-3 text-center">
-                                        <p className="font-semibold text-sm cursor-not-allowed">
-                                            {user?.displayName || "User"}
-                                        </p>
+                        <div className="flex items-center gap-2">
+                            <NavLink
+                                to="/activity-logs"
+                                className={({ isActive }) =>
+                                    `hidden md:inline-flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-lg transition-all ${
+                                        isActive
+                                            ? "bg-white/20 text-white"
+                                            : "text-white/90 hover:text-white hover:bg-white/10"
+                                    }`
+                                }
+                            >
+                                <History size={16} />
+                                Activity Logs
+                            </NavLink>
+                            <div className="relative dropdown-container" ref={profileDropdownRef}>
+                                <img
+                                    className="rounded-full w-11 h-11 object-cover cursor-pointer hover:bg-gray-300 p-1 transition-all"
+                                    src={user?.photoURL || alt}
+                                    alt="User profile"
+                                    onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                                />
+                                {profileDropdownOpen && (
+                                    <div className="absolute -right-2 mt-2 w-44 shadow-lg z-10 bg-base-200 rounded-lg overflow-hidden">
+                                        <div className="py-2 px-3 text-center border-b border-base-content/10">
+                                            <p className="font-semibold text-sm truncate">
+                                                {user?.displayName || "User"}
+                                            </p>
+                                        </div>
+                                        <ul className="dropdown-menu text-center py-1">
+                                            <li>
+                                                <button
+                                                    type="button"
+                                                    className="flex items-center justify-center gap-2 w-full py-2 text-sm font-medium hover:bg-blue-600 hover:text-white transition-all"
+                                                    onClick={() => {
+                                                        setProfileDropdownOpen(false);
+                                                        navigate("/activity-logs");
+                                                    }}
+                                                >
+                                                    <History size={15} />
+                                                    Activity Logs
+                                                </button>
+                                            </li>
+                                            <li>
+                                                <button
+                                                    className="block w-full py-2 text-sm font-medium hover:text-white hover:bg-red-700 transition-all"
+                                                    onClick={handleSignOut}
+                                                >
+                                                    Log out
+                                                </button>
+                                            </li>
+                                        </ul>
                                     </div>
-                                    <ul className="dropdown-menu text-center">
-                                        <li>
-                                            <button
-                                                className="block w-full py-2 rounded-b-lg hover:text-white hover:font-medium hover:bg-red-700"
-                                                onClick={handleSignOut}
-                                            >
-                                                Log out
-                                            </button>
-                                        </li>
-                                    </ul>
-                                </div>
-                            )}
+                                )}
+                            </div>
                         </div>
                     ) : (
                         links
