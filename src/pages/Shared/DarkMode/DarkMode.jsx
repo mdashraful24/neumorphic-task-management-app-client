@@ -1,4 +1,5 @@
-import { FaSun, FaMoon } from "react-icons/fa";
+import { IoSunny } from "react-icons/io5";
+import { FiMoon } from "react-icons/fi";
 import { useThemeContext } from "../../../providers/ThemeProvider";
 
 export function DarkMode() {
@@ -10,7 +11,7 @@ export function DarkMode() {
                 className="ml-2 p-2 rounded-full bg-base-300 dark:text-white transition-all"
                 onClick={toggleTheme}
             >
-                {theme === "dark" ? <FaSun size={22} className="text-yellow-500"/> : <FaMoon size={22} />}
+                {theme === "dark" ? <IoSunny size={22} /> : <FiMoon size={22} />}
             </button>
         </div>
     );

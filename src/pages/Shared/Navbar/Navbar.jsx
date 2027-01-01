@@ -109,7 +109,7 @@ const Navbar = () => {
                     {user ? (
                         <div className="relative dropdown-container" ref={profileDropdownRef}>
                             <img
-                                className="rounded-full w-10 h-10 object-cover cursor-pointer hover:bg-gray-300 p-1"
+                                className="rounded-full w-11 h-11 object-cover cursor-pointer hover:bg-gray-300 p-1 transition-all"
                                 src={user?.photoURL || alt}
                                 alt="User profile"
                                 onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
