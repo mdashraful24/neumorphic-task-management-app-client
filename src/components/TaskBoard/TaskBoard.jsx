@@ -9,6 +9,8 @@ import useAuth from "../../hooks/useAuth";
 import { toast } from "react-toastify";
 import ActivityLog from "../ActivityLog/ActivityLog";
 import WelcomePage from "../WelcomePage/WelcomePage";
+import AddTaskModal from "../AddTaskModal/AddTaskModal";
+import { Plus } from "lucide-react";
 
 const categories = ["To-Do", "In Progress", "Done"];
 
@@ -33,11 +35,10 @@ const TaskBoard = () => {
         );
     }
 
-    const { register, handleSubmit, reset, formState: { errors } } = useForm();
-    const { register: editRegister, handleSubmit: editHandleSubmit, setValue, reset: resetEditForm } = useForm();
+    const { register: editRegister, handleSubmit: editHandleSubmit, setValue, reset: resetEditForm, formState: { errors: editErrors } } = useForm();
 
     const [editingTask, setEditingTask] = useState(null);
-    const [showForm, setShowForm] = useState(false);
+    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [activityLog, setActivityLog] = useState([]);
 
     const { data: tasks = [], isLoading, isError } = useQuery({
@@ -52,9 +53,13 @@ const TaskBoard = () => {
         mutationFn: (newTask) => axiosPublic.post("/tasks", newTask),
         onSuccess: () => {
             queryClient.invalidateQueries(["tasks"]);
-            reset();
-            setShowForm(false);
+            setIsAddModalOpen(false);
             toast.success("Task added successfully", {
+                position: "top-right",
+            });
+        },
+        onError: () => {
+            toast.error("Failed to add task. Please try again.", {
                 position: "top-right",
             });
         },
@@ -240,90 +245,25 @@ const TaskBoard = () => {
             {/* Title */}
             <h1 className="text-2xl md:text-4xl font-extrabold text-center mb-7">Task Management Board</h1>
 
-            {/* Form button */}
+            {/* Add Task button */}
             <div className="flex justify-center mb-8">
-                <button onClick={() => setShowForm(!showForm)} className="btn bg-blue-600 hover:bg-blue-700 text-white">
-                    {showForm ? "Hide Task Form" : "Add New Task"}
+                <button
+                    type="button"
+                    onClick={() => setIsAddModalOpen(true)}
+                    className="btn bg-blue-600 hover:bg-blue-700 text-white border-none gap-2 px-6 shadow-md"
+                >
+                    <Plus size={20} />
+                    Add New Task
                 </button>
             </div>
 
-            {/* Form */}
-            {showForm && (
-                <div className="bg-base-300 p-4 md:p-6 rounded-lg shadow-md border w-full max-w-3xl mx-auto mb-10">
-                    <form onSubmit={handleSubmit(handleAddTask)} className="rounded">
-                        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5">
-                            {/* Title */}
-                            <div>
-                                <label className="block font-medium mb-1">Title</label>
-                                <input
-                                    {...register("title", {
-                                        required: "Title is required",
-                                        maxLength: {
-                                            value: 50,
-                                            message: "Title cannot exceed 50 characters",
-                                        },
-                                    })}
-                                    type="text"
-                                    placeholder="New Task Title"
-                                    className="input input-bordered w-full mb-2"
-                                />
-                                {errors.title && (
-                                    <p className="text-red-500 text-sm mb-2">{errors.title.message}</p>
-                                )}
-                            </div>
-                            {/* Category */}
-                            <div>
-                                <label className="block font-medium mb-1">Category</label>
-                                <select
-                                    {...register("category", {
-                                        required: "Category is required",
-                                    })}
-                                    className="select select-bordered w-full font-medium mb-2"
-                                >
-                                    <option value="To-Do">To-Do</option>
-                                    <option value="In Progress">In Progress</option>
-                                    <option value="Done">Done</option>
-                                </select>
-                                {errors.category && (
-                                    <p className="text-red-500 text-sm mb-2">{errors.category.message}</p>
-                                )}
-                            </div>
-                        </div>
-                        {/* Calender */}
-                        <div>
-                            <label className="block font-medium mb-1">Due Date</label>
-                            <input
-                                {...register("dueDate", {
-                                    required: "Due date is required",
-                                })}
-                                type="date"
-                                className="input input-bordered w-full mb-2"
-                            />
-                            {errors.dueDate && (
-                                <p className="text-red-500 text-sm mb-2">{errors.dueDate.message}</p>
-                            )}
-                        </div>
-                        {/* Description */}
-                        <div>
-                            <label className="block font-medium mb-1">Description (optional)</label>
-                            <textarea
-                                {...register("description", {
-                                    maxLength: {
-                                        value: 200,
-                                        message: "Description cannot exceed 200 characters",
-                                    },
-                                })}
-                                placeholder="Task Description"
-                                className="textarea textarea-bordered w-full mb-2"
-                            />
-                            {errors.description && (
-                                <p className="text-red-500 text-sm mb-2">{errors.description.message}</p>
-                            )}
-                        </div>
-                        {/* Submit button */}
-                        <button type="submit" className="btn btn-success w-full mt-3">Add Task</button>
-                    </form>
-                </div>
+            {/* Add Task Modal */}
+            {isAddModalOpen && (
+                <AddTaskModal
+                    onClose={() => setIsAddModalOpen(false)}
+                    onSubmit={handleAddTask}
+                    isSubmitting={addTaskMutation.isPending}
+                />
             )}
 
             {/* Drag and Drop */}
@@ -364,8 +304,8 @@ const TaskBoard = () => {
                                         })}
                                         className="input input-bordered w-full mb-5"
                                     />
-                                    {errors.title && (
-                                        <p className="text-red-500 text-sm mb-2">{errors.title.message}</p>
+                                        {editErrors.title && (
+                                        <p className="text-red-500 text-sm mb-2">{editErrors.title.message}</p>
                                     )}
                                 </div>
                                 {/* Category */}
@@ -381,8 +321,8 @@ const TaskBoard = () => {
                                         <option value="In Progress">In Progress</option>
                                         <option value="Done">Done</option>
                                     </select>
-                                    {errors.category && (
-                                        <p className="text-red-500 text-sm mb-2">{errors.category.message}</p>
+                                    {editErrors.category && (
+                                        <p className="text-red-500 text-sm mb-2">{editErrors.category.message}</p>
                                     )}
                                 </div>
                             </div>
@@ -396,8 +336,8 @@ const TaskBoard = () => {
                                     type="date"
                                     className="input input-bordered w-full mb-4"
                                 />
-                                {errors.dueDate && (
-                                    <p className="text-red-500 text-sm mb-2">{errors.dueDate.message}</p>
+                                {editErrors.dueDate && (
+                                    <p className="text-red-500 text-sm mb-2">{editErrors.dueDate.message}</p>
                                 )}
                             </div>
                             {/* Description */}
@@ -412,8 +352,8 @@ const TaskBoard = () => {
                                     })}
                                     className="textarea textarea-bordered w-full mb-4"
                                 />
-                                {errors.description && (
-                                    <p className="text-red-500 text-sm mb-2">{errors.description.message}</p>
+                                {editErrors.description && (
+                                    <p className="text-red-500 text-sm mb-2">{editErrors.description.message}</p>
                                 )}
                             </div>
                             {/* Update button */}
